@@ -46,8 +46,11 @@
     </div>
   </div>
 
-  <script type="module">
-    import confetti from 'https://cdn.skypack.dev/canvas-confetti';
+  <!-- ✅ Confetti library (reliable CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+  <!-- ✅ Your script (no module import) -->
+  <script>
     const yesButton = document.getElementById('yesButton');
     const noButton = document.getElementById('noButton');
     const imageDisplay = document.getElementById('imageDisplay');
@@ -58,6 +61,7 @@
     let buttonHeight = 48; // Starting height in pixels
     let buttonWidth = 80;
     let fontSize = 20; // Starting font size in pixels
+
     const imagePaths = [
       "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExb3R2eGthcml1cDBmd2dianF2c2hmbDY0dnozcnprbHcxY2R4MWpudiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/9ZsHoKnjg4ykx3mzTR/giphy.gif",
       "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExcnFkYmtqMXMxYzk0dmwxaDRzbjk5emNieHMyMXY0ZnhoeWdjY2poYyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/zu8DrkFiuz8JO/giphy.gif",
@@ -68,63 +72,62 @@
       "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExbDkzdmJ2cGExcWFjamxpc29tZWJqdzgwbTlhanRmMHZ1YTd5dnE4ciZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/xOvhMKk3EyS1LKQtkK/giphy.gif"
     ];
   
-noButton.addEventListener('click', function() {
-  if (noClickCount < 5) {
-    noClickCount++;
+    noButton.addEventListener('click', function() {
+      if (noClickCount < 5) {
+        noClickCount++;
 
-    imageDisplay.src = imagePaths[noClickCount];
+        imageDisplay.src = imagePaths[noClickCount];
 
-    buttonHeight += 25;
-    buttonWidth += 25;
-    fontSize += 15;
+        buttonHeight += 25;
+        buttonWidth += 25;
+        fontSize += 15;
 
-    yesButton.style.height = `${buttonHeight}px`;
-    yesButton.style.width = `${buttonWidth}px`;
-    yesButton.style.fontSize = `${fontSize}px`;
+        yesButton.style.height = `${buttonHeight}px`;
+        yesButton.style.width = `${buttonWidth}px`;
+        yesButton.style.fontSize = `${fontSize}px`;
 
-    if (noClickCount < 6) {
-      noButton.textContent = [
-        "No",
-        "Are you sure?",
-        "Bubby please",
-        "Bubby, don't do this to me :(",
-        "Bubby, you're not being nice",
-        "HMPH!! YOU DON'T LOVE ME!"
-      ][noClickCount];
-    }
+        if (noClickCount < 6) {
+          noButton.textContent = [
+            "No",
+            "Are you sure?",
+            "Bubby please",
+            "Bubby, don't do this to me :(",
+            "Bubby, you're not being nice",
+            "HMPH!! YOU DON'T LOVE ME!"
+          ][noClickCount];
+        }
 
-    // 👇 NO button runs away
-    noButton.style.position = "absolute";
-    noButton.style.left = `${Math.random() * 60 + 20}%`;
-	noButton.style.top = `${Math.random() * 60 + 20}%`;
-  }
-});
+        // 👇 NO button runs away
+        noButton.style.position = "absolute";
+        noButton.style.left = `${Math.random() * 60 + 20}%`;
+        noButton.style.top = `${Math.random() * 60 + 20}%`;
+      }
+    });
   
-yesButton.addEventListener('click', async () => {
-  // 1) Try to make the BROWSER go fullscreen
-  try {
-    if (!document.fullscreenElement) {
-      await document.documentElement.requestFullscreen();
-    }
-  } catch (e) {
-    // Fullscreen can fail on some browsers/settings—safe to ignore
-    console.log("Fullscreen request failed:", e);
-  }
+    yesButton.addEventListener('click', async () => {
+      // 1) Try to make the BROWSER go fullscreen
+      try {
+        if (!document.fullscreenElement) {
+          await document.documentElement.requestFullscreen();
+        }
+      } catch (e) {
+        console.log("Fullscreen request failed:", e);
+      }
 
-  // 2) Switch to your YES gif (this can be big, but not covering text)
-  imageDisplay.src =
-    "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExbDkzdmJ2cGExcWFjamxpc29tZWJqdzgwbTlhanRmMHZ1YTd5dnE4ciZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/xOvhMKk3EyS1LKQtkK/giphy.gif";
+      // 2) Switch to your YES gif
+      imageDisplay.src =
+        "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExbDkzdmJ2cGExcWFjamxpc29tZWJqdzgwbTlhanRmMHZ1YTd5dnE4ciZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/xOvhMKk3EyS1LKQtkK/giphy.gif";
 
-  // 3) Make the image larger (but NOT full screen overlay)
-  imageDisplay.style.height = "60vh";
-  imageDisplay.style.width = "auto";
-  imageDisplay.style.objectFit = "contain";
+      // 3) Make the image larger (but NOT full screen overlay)
+      imageDisplay.style.height = "60vh";
+      imageDisplay.style.width = "auto";
+      imageDisplay.style.objectFit = "contain";
 
-  // 4) Update text + hide buttons + confetti
-  valentineQuestion.textContent = "YAYYY 💖 I love you Bubby! - Pooks :D";
-  responseButtons.style.display = "none";
-  confetti();
-});
+      // 4) Update text + hide buttons + confetti
+      valentineQuestion.textContent = "YAYYY 💖 I love you Bubby! - Pooks :D";
+      responseButtons.style.display = "none";
+      confetti();
+    });
   </script>  
 </body>
 </html>
